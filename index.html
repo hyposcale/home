@@ -77,27 +77,16 @@
 
   /* ---------- video ---------- */
   .film{
-    position:relative;
+    width:100vw;
+    margin-left:50%;
+    transform:translateX(-50%);
+    margin-bottom:clamp(1.75rem,4vw,3rem);
   }
-  .audio-toggle{
-    position:absolute;
-    right:clamp(0.75rem,2vw,1.5rem);
-    bottom:clamp(0.75rem,2vw,1.5rem);
-    z-index:2;
-    padding:0.45rem 0.75rem;
-    border:1px solid rgba(255,255,255,0.65);
-    background:rgba(0,0,0,0.72);
-    color:#ffffff;
-    font-family:"Cutive Mono",ui-monospace,"Courier New",Courier,monospace;
-    font-size:0.75rem;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    cursor:pointer;
-  }
-  .audio-toggle:hover,
-  .audio-toggle:focus-visible{
-    background:#000000;
-    border-color:#ffffff;
+  .film video{
+    display:block;
+    width:100%;
+    height:auto;
+    background:#efefef;
   }
 
 
@@ -218,11 +207,6 @@
         webkit-playsinline
         preload="auto"
         aria-label="Hyposcale"></video>
-      <button
-        type="button"
-        class="audio-toggle"
-        aria-pressed="false"
-        aria-label="Turn video audio on">Audio: Off</button>
     </div>
 
     <div class="tagline">
@@ -259,30 +243,5 @@
 
   </div>
   
-  <script>
-    const film = document.querySelector(".film");
-    const video = film?.querySelector("video");
-    const btn = film?.querySelector(".audio-toggle");
-
-    if (video && btn) {
-      const syncButton = () => {
-        const isOn = !video.muted && video.volume > 0;
-        btn.setAttribute("aria-pressed", String(isOn));
-        btn.setAttribute("aria-label", isOn ? "Turn video audio off" : "Turn video audio on");
-        btn.textContent = isOn ? "Audio: On" : "Audio: Off";
-      };
-
-      btn.addEventListener("click", () => {
-        video.muted = !video.muted;
-        if (!video.muted) {
-          video.play().catch(() => {});
-        }
-        syncButton();
-      });
-
-      syncButton();
-    }
-  </script>
-
 </body>
 </html>
