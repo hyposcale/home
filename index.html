@@ -113,6 +113,26 @@
     margin:0 0 clamp(2rem,4vw,3rem);
   }
 
+       /* ---------- one column ---------- */
+  .main{
+    text-align:center;
+    max-width:62ch;
+    margin:0 auto;
+
+  }
+
+    .main p{
+    margin:0;
+    color:var(--ink);
+    font-weight:700;
+    font-size:clamp(1.05rem,1.5vw,1.25rem);
+    line-height:1.6;
+    margin-top:1.25rem;
+}
+    .main p + p{
+    margin-top:1.25rem;
+  }
+  
   /* ---------- two columns ---------- */
   .columns{
     display:grid;
@@ -215,13 +235,13 @@
 
     <hr class="rule" />
 
-    <section class="columns">
-      <div class="col">
-        <p>Hyposcale Data Centres are lesser digital infrastructures that question the assumptions of the hyperscale economy.</p>
-      </div>
-      <div class="col">
-        <p>They are designed to host civic repositories of data and run transparent, public, open weight large language models. They run on a Raspberry Pi.</p>
-      </div>
+    <section class="main">
+        <p>Hyposcale Data Centres are small, slow, low power<br>
+          digital infrastructures that challenge the assumptions<br>of the hyperscale economy.</p>
+        <p>They keep documents or data local<br>
+          and use transparent, public, open weight<br>
+          large language models.</p> 
+        <p>They are designed to run on a Raspberry Pi.</p>
     </section>
 
     <!-- Inserted photo container -->
