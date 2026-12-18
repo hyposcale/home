@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hyposcale</title>
+<!-- Primary Meta Tags -->
+<meta name="title" content="Hyposcale | Prototypes for Lesser Data Centers" />
+<meta name="description" content="Hyposcaling Data Centers for Communities and Researchers around the World." />
+
+<!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hyposcale.org/" />
+<meta property="og:title" content="Hyposcale | Prototypes for Lesser Data Centers" />
+<meta property="og:description" content="Hyposcaling Data Centers for Communities and Researchers around the World." />
+<meta property="og:image" content="" />
+<meta property="og:image:alt" content="" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="" />
+<meta name="twitter:url" content="" />
+<meta name="twitter:title" content="Hyposcale | Prototypes for Lesser Data Centers" />
+<meta name="twitter:description" content="Hyposcaling Data Centers for Communities and Researchers around the World." />
+<meta name="twitter:image" content="" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Host+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#000000;
+    --ink-soft:#000000;
+    --paper:#ffffff;
+    --rule:#e5e5e5;
+    --display:"Host Grotesk","Helvetica Neue",Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Cutive Mono",ui-monospace,"Courier New",Courier,monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:1000px;
+    margin:0 auto;
+    padding:clamp(1.5rem,4vw,3rem) clamp(1.25rem,5vw,3rem) clamp(3rem,7vw,5rem);
+  }
+
+  /* ---------- nav (in footer) ---------- */
+  .nav{
+    display:flex;
+    justify-content:center;
+    gap:clamp(1.25rem,4vw,2.5rem);
+    margin-bottom:clamp(1.5rem,3.5vw,2.25rem);
+  }
+  .site-footer .nav a{
+    font-size:0.78rem;
+    font-weight:400;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink-soft);
+    padding-bottom:0.25rem;
+    border-bottom:1.5px solid transparent;
+  }
+  .site-footer .nav a:hover,.site-footer .nav a:focus{color:var(--ink);border-bottom-color:var(--rule);}
+  .site-footer .nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);}
+
+  /* ---------- logo ---------- */
+  .logo{
+    display:flex;
+    justify-content:center;
+    padding-bottom:clamp(1.5rem,4vw,2.75rem);
+  }
+  .logo img{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:min(100%,130px);
+    mix-blend-mode:multiply;
+  }
+
+  /* ---------- video ---------- */
+  .film{
+    width:100vw;
+    margin-left:50%;
+    transform:translateX(-50%);
+    margin-bottom:clamp(1.75rem,4vw,3rem);
+  }
+  .film video{
+    display:block;
+    width:100%;
+    height:auto;
+    background:#efefef;
+  }
+
+  /* ---------- tagline ---------- */
+  .tagline{
+    text-align:center;
+    padding-bottom:clamp(2rem,5vw,3.5rem);
+  }
+  .tagline h2{
+    margin:0;
+    color:var(--ink);
+    font-family:var(--display);
+    font-size:clamp(2rem,5.5vw,4.2rem);
+    font-weight:800;
+    letter-spacing:0.04em;
+    line-height:1.1;
+  }
+
+  /* ---------- divider ---------- */
+  .rule{
+    border:0;
+    height:2px;
+    background:var(--rule);
+    margin:0 0 clamp(2rem,4vw,3rem);
+  }
+
+  /* ---------- two columns ---------- */
+  .columns{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(2rem,6vw,4.5rem);
+  }
+
+  .columns p{
+    margin:0;
+    color:var(--ink);
+    font-weight:700;
+    font-size:clamp(1.05rem,1.5vw,1.25rem);
+    line-height:1.6;
+  }
+
+  /* ---------- mid-page photo ---------- */
+  .feature-photo{
+    margin-top:clamp(2rem,5vw,3.5rem);
+    width:100%;
+  }
+
+  .feature-photo img{
+    display:block;
+    width:100%;
+    height:auto;
+    object-fit:cover;
+  }
+
+  /* ---------- about us ---------- */
+  .about{
+    text-align:center;
+    max-width:62ch;
+    margin:0 auto;
+  }
+  .about h3{
+    margin:0;
+    font-size:clamp(1.1rem,1.6vw,1.3rem);
+    line-height:1.5;
+  }
+  .about .body{
+    margin:1rem auto 0;
+    font-size:0.98rem;
+    line-height:1.6;
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    margin-top:clamp(3rem,6vw,4.5rem);
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    gap:3rem;
+  }
+
+  .site-footer p{
+    max-width:52ch;
+    margin:0 auto;
+    font-size:clamp(0.95rem,1.2vw,1.05rem);
+    line-height:1.7;
+    letter-spacing:0.01em;
+    color:var(--ink);
+  }
+
+  .site-footer a{
+    color:var(--ink);
+    font-weight:700;
+    text-decoration:none;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .site-footer a:hover,
+  .site-footer a:focus{
+    border-bottom-color:var(--ink);
+  }
+
+  @media (max-width:680px){
+    .columns{grid-template-columns:1fr;gap:1.75rem;}
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="film">
+      <video
+        src="hyposcale.mov"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        aria-label="Hyposcale"></video>
+    </div>
+
+    <div class="tagline">
+      <h2>Lesser Data Centers Can Be More</h2>
+    </div>
+
+    <hr class="rule" />
+
+    <section class="columns">
+      <div class="col">
+        <p>Hyposcale Data Centres are lesser digital infrastructures designed to question the assumptions of the hyperscale economy.</p>
+      </div>
+      <div class="col">
+        <p>They are designed to host civic repositories of data and run transparent, public, open weight large language models. They run on a Raspberry Pi.</p>
+      </div>
+    </section>
+
+    <!-- Inserted photo container -->
+    <div class="feature-photo">
+      <img src="" alt="" />
+    </div>
+
+    <hr class="rule rule--about" />
+
+    <!-- ---------- About us ---------- -->
+    <section class="about">
+      <h3>Hyposcale Prototypes are situated experiments in anthropology and design.</h3>
+      <p class="body">Supported by the University of Glasgow and Cornell University</p>
+    </section>
+
+    <footer class="site-footer">
+      <p><a href="https://github.com/hyposcale">https://github.com/hyposcale</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
