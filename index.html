@@ -220,7 +220,16 @@
     letter-spacing:0.01em;
     color:var(--ink);
   }
-
+  
+.site-footer p2{
+    max-width:52ch;
+    margin:0 auto;
+    font-size:clamp(0.80rem,1.0vw,1.0rem);
+    line-height:1.7;
+    letter-spacing:0.01em;
+    color:var(--ink);
+  }
+  
   .site-footer a{
     color:var(--ink);
     font-weight:700;
@@ -244,7 +253,7 @@
 
   <div class="film">
       <video
-        src="hyposcale.mp4""
+        src="hyposcale.mp4"
         autoplay
         muted
         loop
@@ -284,21 +293,20 @@
 
     <hr class="rule rule--about" />
 
-    <!-- ---------- About us ---------- -->
+ <!-- ---------- About us ---------- -->
     <section class="about">
       <p class="body">The first Hyposcale prototype was installed in December 2026
         on the site of a proposed 600MW hyperscale facility
         in Auctertool, Fife, Scotland.</p>
-      <p class="body">Hyposcale is supported by the
-        University of Glasgow and Cornell University</p>
     </section>
 
     <footer class="site-footer">
-      <p><a href="https://github.com/hyposcale">https://github.com/hyposcale</a></p>
-       <p>Contact: <a href="mailto:jamie.cross@glasgow.ac.uk">Jamie Cross</a> and <a href="mailto:amn242@cornell.edu">Alex Nading</a><br>
-      2026 / In active development</p> 
-      <p>This website is hosted by a<br>
-      Hyposcale Data Centre, 55.9566, -3.1052</p> 
+      <p><a href="https://github.com/hyposcale">https://github.com/hyposcale</a><br>
+       Contact:<a href="mailto:jamie.cross@glasgow.ac.uk">Jamie Cross</a> and <a href="mailto:amn242@cornell.edu">Alex Nading</a><br>
+        University of Glasgow and Cornell University</p> 
+      <p2>This website is hosted by a<br>
+      Hyposcale Data Centre<br>
+      55.9566, -3.1052</p2> 
     </footer>
 
   </div>
@@ -322,6 +330,17 @@
 
       video.addEventListener("volumechange", update);
       update();
+      function start(){
+  if (video.paused) video.play().catch(function(){});
+}
+function stopWaiting(){
+  document.removeEventListener("touchend", start);
+  document.removeEventListener("click", start);
+}
+document.addEventListener("touchend", start);
+document.addEventListener("click", start);
+video.addEventListener("playing", stopWaiting);
+start();
     })();
   </script>
   
